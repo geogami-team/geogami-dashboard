@@ -5230,11 +5230,14 @@ server <- function(input, output, session) {
                 // Add image overlay
                 var overlay = L.imageOverlay(imageUrl, [sw, ne], { zIndex: 10 }).addTo(this);
 
-                // Constrain map to bounds
+                // Fit the view to the overlay first, then constrain it. The other order made
+                // setMaxBounds start an animated pan; a fitBounds arriving during that pan
+                // (e.g. from leafletProxy) left Leaflet 1.3.1 drawing every SVG layer
+                // (trajectories, circles) against a stale origin, ~280 m east in VirEnv_60.
+                // Clear the previous task's bounds first: the map is reused between renders.
+                this.setMaxBounds(null);
+                this.fitBounds([sw, ne], { animate: false });
                 this.setMaxBounds(mapBounds);
-
-                // Fit map view to overlay
-                this.fitBounds([sw, ne]);
                 }
             ", data = list(task_number = num_value_num(),
                            virEnvName = virEnvNames[num_value_num()],
@@ -6943,11 +6946,14 @@ server <- function(input, output, session) {
                 // Add image overlay
                 var overlay = L.imageOverlay(imageUrl, [sw, ne], { zIndex: 10 }).addTo(this);
 
-                // Constrain map to bounds
+                // Fit the view to the overlay first, then constrain it. The other order made
+                // setMaxBounds start an animated pan; a fitBounds arriving during that pan
+                // (e.g. from leafletProxy) left Leaflet 1.3.1 drawing every SVG layer
+                // (trajectories, circles) against a stale origin, ~280 m east in VirEnv_60.
+                // Clear the previous task's bounds first: the map is reused between renders.
+                this.setMaxBounds(null);
+                this.fitBounds([sw, ne], { animate: false });
                 this.setMaxBounds(mapBounds);
-
-                // Fit map view to overlay
-                this.fitBounds([sw, ne]);
                 }
             ", data = list(task_number = num_value_num(),
                            virEnvName = virEnvNames[num_value_num()],
